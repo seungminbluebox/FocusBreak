@@ -8,6 +8,7 @@
     <color name="text_secondary">#55625C</color>
     <color name="text_disabled">#879089</color>
     <color name="accent">#1F7A5C</color>
+    <color name="focus_coral">#E87A5D</color>
     <color name="accent_surface">#E4F1EC</color>
     <color name="control_border">#727D75</color>
     <color name="press_overlay">#241F7A5C</color>

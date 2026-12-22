@@ -20,6 +20,7 @@ final class BreakOverlayManager {
     private final WindowManager windows;
     private final View root;
     private final View card;
+    private final FocusMascotView mascot;
     private final int id;
 
     static boolean show(Context context, Intent data, String message, int delay) {
@@ -43,6 +44,7 @@ final class BreakOverlayManager {
         container.setBackgroundResource(R.color.overlay_scrim);
         root = LayoutInflater.from(context).inflate(R.layout.break_overlay, container, true);
         card = root.findViewById(R.id.break_card);
+        mascot = root.findViewById(R.id.break_mascot);
         ((TextView) root.findViewById(R.id.break_body)).setText(message);
         View rest = root.findViewById(R.id.break_rest);
         TextView later = root.findViewById(R.id.break_delay);
@@ -74,6 +76,7 @@ final class BreakOverlayManager {
             root.animate().alpha(1f).setDuration(230).start();
             card.animate().scaleX(1f).scaleY(1f).setDuration(230)
                     .setInterpolator(new FastOutSlowInInterpolator()).start();
+            mascot.scheduleBlink();
         }
     }
 
@@ -96,6 +99,7 @@ final class BreakOverlayManager {
         if (overlay == null) return;
         overlay.root.animate().cancel();
         overlay.card.animate().cancel();
+        overlay.mascot.stopAnimation();
         if (overlay.root.getParent() != null) overlay.windows.removeViewImmediate(overlay.root);
     }
 }

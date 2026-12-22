@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">FocusBreak</string>
+    <string name="focus_mascot">FocusBreak 로고 눈 움직이기</string>
     <string name="accessibility_description">공식 YouTube와 ReVanced의 Shorts, 그리고 Chrome·삼성 인터넷·Edge 사이트별 사용시간을 측정합니다. 사용시간, 도메인, 분류, 알림 이력과 날짜별 태그를 이 기기에만 저장합니다. 인터넷 권한이 없으며 페이지 내용, 검색어, 전체 URL은 저장하지 않습니다.</string>
     <string name="nav_today">오늘</string>
     <string name="nav_reflect">기록</string>

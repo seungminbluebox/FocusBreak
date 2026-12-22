@@ -6,6 +6,10 @@
         <LinearLayout android:id="@+id/break_card" style="@style/Flow"
             android:layout_gravity="center" android:background="@drawable/break_card"
             android:padding="24dp" android:elevation="8dp">
+            <com.focusbreak.poc.FocusMascotView
+                android:id="@+id/break_mascot"
+                android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_gravity="center_horizontal" />
             <TextView style="@style/FocusText.Heading" android:text="@string/alert_title"
                 android:gravity="center" android:textSize="23sp" android:layout_marginTop="8dp" />
             <TextView android:id="@+id/break_body" style="@style/FocusText"

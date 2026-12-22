@@ -573,6 +573,8 @@ public final class MainActivity extends AppCompatActivity {
             if (!entranceAnimated) {
                 entranceAnimated = true;
                 Motion.animateEntrance(sectionTotal, sectionCategory, detailPanel);
+                FocusMascotView mascot = findViewById(R.id.focus_mascot);
+                mascot.scheduleBlink();
             } else if (wasHidden) {
                 Motion.revealView(statsContent);
             }
