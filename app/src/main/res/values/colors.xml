@@ -1,0 +1,33 @@
+<resources>
+    <color name="overlay_scrim">#80102420</color>
+    <color name="page_background">#FAFAF7</color>
+    <color name="surface_background">#EEF2EC</color>
+    <color name="nav_divider">#DCE2DA</color>
+    <color name="donut_track">#E7ECE7</color>
+    <color name="text_primary">#172824</color>
+    <color name="text_secondary">#55625C</color>
+    <color name="text_disabled">#879089</color>
+    <color name="accent">#1F7A5C</color>
+    <color name="accent_surface">#E4F1EC</color>
+    <color name="control_border">#727D75</color>
+    <color name="press_overlay">#241F7A5C</color>
+    <color name="category_productive">#1F7A5C</color>
+    <color name="category_productive_glow">#261F7A5C</color>
+    <color name="wasteful_text">#973824</color>
+    <color name="category_wasteful">#D95F43</color>
+    <color name="category_wasteful_glow">#26D95F43</color>
+    <color name="category_unclassified">#7E8E9E</color>
+    <color name="category_unclassified_glow">#247E8E9E</color>
+    <color name="source_chrome">#2D6FA3</color>
+    <color name="source_chrome_glow">#262D6FA3</color>
+    <color name="source_app_first">#637396</color>
+    <color name="source_app_first_glow">#26637396</color>
+    <color name="source_app_second">#8C6A5D</color>
+    <color name="source_app_second_glow">#268C6A5D</color>
+    <color name="source_other">#507A70</color>
+    <color name="source_other_glow">#26507A70</color>
+    <color name="row_divider">#ECEFEA</color>
+    <color name="unclassified_chip_bg">#ECEFF2</color>
+    <color name="unclassified_chip_text">#536475</color>
+    <color name="danger">#B83B35</color>
+</resources>

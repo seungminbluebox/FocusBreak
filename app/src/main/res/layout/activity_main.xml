@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root"
+    android:padding="0dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ScrollView
+        android:id="@+id/statistics_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="104dp"
+            android:focusableInTouchMode="true">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:id="@+id/status_action" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:minWidth="48dp" android:minHeight="48dp">
+                    <TextView android:id="@+id/monitoring_status" style="@style/FocusText.Pill"
+                        android:layout_gravity="center" android:paddingHorizontal="7dp"
+                        android:textSize="11sp" />
+                </FrameLayout>
+                <ImageButton android:id="@+id/open_settings" style="@style/SettingsGear"
+                    android:contentDescription="@string/settings_short" android:layout_gravity="end" />
+                <LinearLayout android:id="@+id/date_navigation" style="@style/Flow"
+                    android:layout_width="wrap_content" android:layout_gravity="center_horizontal"
+                    android:orientation="horizontal" android:gravity="center">
+                    <ImageButton android:id="@+id/stats_previous"
+                        android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_previous" android:contentDescription="@string/previous_day"
+                        app:tint="@color/button_text" />
+                    <Button android:id="@+id/stats_date" style="@style/Widget.AppCompat.Button.Borderless"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:minWidth="0dp" android:minHeight="48dp" android:paddingHorizontal="2dp"
+                        android:textColor="@color/text_primary" android:textSize="16sp"
+                        android:textAllCaps="false" android:fontFamily="sans-serif-medium" />
+                    <ImageButton android:id="@+id/stats_next"
+                        android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_next" android:contentDescription="@string/next_day"
+                        app:tint="@color/button_text" />
+                </LinearLayout>
+            </FrameLayout>
+            <Button
+                android:id="@+id/stats_today"
+                style="@style/FocusButton"
+                android:layout_gravity="end"
+                android:layout_marginTop="4dp"
+                android:text="@string/return_today"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/stats_status"
+                style="@style/FocusText.Caption"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/stats_loading" />
+            <Button
+                android:id="@+id/stats_retry"
+                style="@style/FocusButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/retry_statistics"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/stats_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <!-- Clean Left-Aligned Total Block (Never Wraps Awkwardly) -->
+                <LinearLayout
+                    android:id="@+id/section_total"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/stats_total"
+                        style="@style/FocusText.Value"
+                        android:layout_width="match_parent"
+                        android:textSize="40sp"
+                        android:gravity="start"
+                        android:text="@string/stats_loading" />
+                    <TextView android:id="@+id/stats_summary" style="@style/FocusText.Caption"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <include layout="@layout/view_usage_chart" />
+
+                <LinearLayout android:id="@+id/detail_panel" style="@style/Flow"
+                    android:layout_marginTop="16dp">
+                    <TextView android:id="@+id/detail_title" style="@style/FocusText.Heading" />
+                    <TextView android:id="@+id/stats_longest" style="@style/FocusText.Caption"
+                        android:layout_marginTop="5dp" android:textSize="13sp" />
+                    <include layout="@layout/shorts_metrics" />
+                    <LinearLayout android:id="@+id/detail_rows" style="@style/Flow"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+                <TextView android:id="@+id/stats_classify_feedback" style="@style/FocusText.Caption"
+                    android:layout_marginTop="8dp" android:visibility="gone"
+                    android:accessibilityLiveRegion="polite" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/usage_access_banner" style="@style/Flow.Row"
+                android:layout_marginTop="16dp" android:visibility="gone">
+                <TextView style="@style/FocusText.Caption" android:layout_width="0dp"
+                    android:layout_weight="1" android:text="@string/usage_access_banner_title" />
+                <Button android:id="@+id/usage_access_banner_button" style="@style/FocusButton"
+                    android:text="@string/usage_access_banner_action" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/stats_help"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:text="@string/statistics_help"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/view_reflection" />
+
+    <View android:layout_width="match_parent" android:layout_height="78dp"
+        android:layout_gravity="bottom" android:background="@drawable/navigation_fade"
+        android:importantForAccessibility="no" />
+    <include layout="@layout/view_navigation" />
+</FrameLayout>

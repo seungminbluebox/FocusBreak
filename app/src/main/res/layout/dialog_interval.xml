@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout style="@style/Flow" android:paddingHorizontal="22dp" android:paddingBottom="12dp">
+        <TextView
+            style="@style/FocusText"
+            android:layout_marginTop="20dp"
+            android:labelFor="@+id/first_minutes"
+            android:text="@string/first_minutes" />
+        <EditText
+            android:id="@id/first_minutes"
+            style="@style/FocusInput"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="4" />
+        <TextView
+            style="@style/FocusText"
+            android:layout_marginTop="20dp"
+            android:labelFor="@+id/repeat_minutes"
+            android:text="@string/repeat_minutes" />
+        <EditText
+            android:id="@id/repeat_minutes"
+            style="@style/FocusInput"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="4" />
+    </LinearLayout>
+</ScrollView>

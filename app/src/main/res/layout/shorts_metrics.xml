@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shorts_metrics" style="@style/Flow" android:layout_marginTop="10dp">
+    <LinearLayout style="@style/Flow.Row" android:baselineAligned="false">
+        <LinearLayout style="@style/Flow" android:layout_width="0dp" android:layout_weight="1"
+            android:padding="12dp" android:background="@drawable/session_background" android:layout_marginEnd="10dp">
+            <TextView android:id="@+id/shorts_longest_title" style="@style/FocusText.Caption"
+                android:textSize="13sp" android:text="@string/longest_shorts" />
+            <TextView android:id="@+id/shorts_longest" style="@style/FocusText.Value" android:gravity="start"
+                android:textSize="22sp" android:layout_marginVertical="5dp" />
+            <TextView style="@style/FocusText.Caption" android:textSize="12sp" android:text="@string/return_hint" />
+        </LinearLayout>
+        <LinearLayout style="@style/Flow" android:layout_width="0dp" android:layout_weight="1"
+            android:padding="12dp" android:background="@drawable/session_background" >
+            <TextView android:id="@+id/shorts_rests_title" style="@style/FocusText.Caption"
+                android:textSize="13sp" android:text="@string/rest_today" />
+            <TextView android:id="@+id/shorts_rests" style="@style/FocusText.Value" android:gravity="start"
+                android:textSize="22sp" android:layout_marginVertical="5dp" />
+            <TextView style="@style/FocusText.Caption" android:textSize="12sp" android:text="@string/rest_hint" />
+        </LinearLayout>
+    </LinearLayout>
+    <View style="@style/Hairline" android:layout_marginTop="10dp" />
+</LinearLayout>

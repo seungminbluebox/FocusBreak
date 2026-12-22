@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+    <LinearLayout
+        android:id="@+id/usage_row_inner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="52dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:tag="adaptive_row"
+        android:screenReaderFocusable="true">
+        <View
+            android:id="@+id/usage_dot"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/dot_unclassified" />
+        <TextView
+            android:id="@+id/usage_name"
+            style="@style/FocusText"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium" />
+        <TextView
+            android:id="@+id/usage_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:background="@drawable/unclassified_chip"
+            android:text="@string/classify_chip_short"
+            android:textColor="@color/unclassified_chip_text"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/usage_value"
+            style="@style/FocusText.Value"
+            android:layout_width="wrap_content"
+            android:textSize="15sp" />
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/row_divider" />
+</LinearLayout>

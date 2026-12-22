@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Flow" android:layout_width="0dp" android:layout_weight="1"
+    android:gravity="center" android:minHeight="60dp" android:paddingHorizontal="2dp"
+    android:clickable="true" android:focusable="true" android:screenReaderFocusable="true">
+    <TextView android:id="@+id/source_label" style="@style/FocusText.Caption"
+        android:layout_width="wrap_content" android:textSize="12sp"
+        android:maxLines="1" android:ellipsize="end" android:drawablePadding="4dp"
+        app:drawableStartCompat="@drawable/dot_source_other" />
+    <TextView android:id="@+id/source_value" style="@style/FocusText.Value"
+        android:layout_width="wrap_content" android:layout_marginTop="3dp"
+        android:textSize="13sp" android:gravity="center" />
+</LinearLayout>

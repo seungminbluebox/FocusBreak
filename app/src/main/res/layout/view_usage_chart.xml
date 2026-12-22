@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Interactive Donut Hero + Mode Toggle + Borderless Rail -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/section_category"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:orientation="vertical">
+    <!-- Sliding Toggle: 분류별 ↔ 출처별 -->
+    <FrameLayout
+        android:id="@+id/chart_mode_toggle"
+        android:layout_width="194dp"
+        android:layout_height="54dp"
+        android:layout_gravity="center_horizontal"
+        android:padding="3dp"
+        android:background="@drawable/pill_toggle_track">
+        <View
+            android:id="@+id/toggle_thumb"
+            android:layout_width="79dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/pill_toggle_thumb" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/toggle_category"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/chart_mode_category"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_primary" />
+            <TextView
+                android:id="@+id/toggle_source"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/chart_mode_source"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <com.focusbreak.poc.DonutChartView
+        android:id="@+id/category_donut"
+        android:layout_width="214dp"
+        android:layout_height="214dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="5dp" />
+
+    <!-- Borderless Rail + Sliding Active Indicator -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="5dp"
+        android:background="@color/row_divider" />
+    <FrameLayout
+        android:id="@+id/rail_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+            <!-- Category Mode 3-col Rail -->
+            <LinearLayout
+                android:id="@+id/category_rail"
+                android:tag="adaptive_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+                <LinearLayout
+                    android:id="@+id/rail_cat_0"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="56dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="12dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:screenReaderFocusable="true">
+                    <TextView
+                        style="@style/FocusText.Caption"
+                        android:layout_width="wrap_content"
+                        android:textSize="12sp"
+                        android:text="@string/productive"
+                        app:drawableStartCompat="@drawable/dot_productive"
+                        android:drawablePadding="5dp" />
+                    <TextView
+                        android:id="@+id/stats_productive"
+                        style="@style/FocusText.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rail_cat_1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="56dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="12dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:screenReaderFocusable="true">
+                    <TextView
+                        style="@style/FocusText.Caption"
+                        android:layout_width="wrap_content"
+                        android:textSize="12sp"
+                        android:text="@string/wasteful"
+                        app:drawableStartCompat="@drawable/dot_wasteful"
+                        android:drawablePadding="5dp" />
+                    <TextView
+                        android:id="@+id/stats_wasteful"
+                        style="@style/FocusText.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/rail_cat_2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="56dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="12dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:screenReaderFocusable="true">
+                    <TextView
+                        style="@style/FocusText.Caption"
+                        android:layout_width="wrap_content"
+                        android:textSize="12sp"
+                        android:text="@string/unclassified"
+                        app:drawableStartCompat="@drawable/dot_unclassified"
+                        android:drawablePadding="5dp" />
+                    <TextView
+                        android:id="@+id/stats_unclassified"
+                        style="@style/FocusText.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Source Mode -->
+            <LinearLayout
+                android:id="@+id/source_rail"
+                android:tag="adaptive_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                android:visibility="gone">
+                <include android:id="@+id/rail_src_0" layout="@layout/source_rail_item" />
+                <include android:id="@+id/rail_src_1" layout="@layout/source_rail_item" />
+                <include android:id="@+id/rail_src_2" layout="@layout/source_rail_item" />
+                <include android:id="@+id/rail_src_3" layout="@layout/source_rail_item" />
+                <include android:id="@+id/rail_src_4" layout="@layout/source_rail_item" />
+            </LinearLayout>
+
+        <View
+            android:id="@+id/rail_indicator"
+            android:layout_width="80dp"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom|start"
+            android:background="@color/category_wasteful" />
+    </FrameLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/row_divider" />
+</LinearLayout>
+

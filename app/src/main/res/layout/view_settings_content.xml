@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Flow">
+    <TextView style="@style/FocusText.Group" android:text="@string/measurement_title" />
+    <include android:id="@+id/usage_access_settings" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/accessibility_settings" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/notification_permission" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/privacy_summary" layout="@layout/settings_row" />
+    <TextView style="@style/FocusText.Group" android:text="@string/alert_settings" />
+    <include android:id="@+id/edit_intervals" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/edit_goal" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/overlay_option" layout="@layout/settings_row" />
+    <TextView style="@style/FocusText.Group" android:text="@string/domain_rules" />
+    <include android:id="@+id/manage_rules" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <include android:id="@+id/load_presets" layout="@layout/settings_row" />
+    <TextView style="@style/FocusText.Group" android:text="@string/test_options" />
+    <include android:id="@+id/preview_alert" layout="@layout/settings_row" />
+    <View style="@style/Hairline" />
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/test_mode"
+        style="@style/FocusText"
+        android:layout_marginTop="8dp"
+        android:minHeight="56dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="@string/quick_test" />
+</LinearLayout>

@@ -1,0 +1,26 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottom_navigation"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom|center_horizontal"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/navigation_pill"
+    android:elevation="6dp"
+    android:paddingHorizontal="6dp"
+    android:paddingVertical="5dp">
+    <View android:id="@+id/nav_indicator"
+        android:layout_width="@dimen/tab_width"
+        android:layout_height="48dp"
+        android:layout_gravity="start|center_vertical"
+        android:background="@drawable/navigation_indicator" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/nav_today" style="@style/NavigationTab"
+            android:text="@string/nav_today" app:icon="@drawable/ic_nav_today" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/nav_reflect" style="@style/NavigationTab"
+            android:text="@string/nav_reflect" app:icon="@drawable/ic_nav_reflect" />
+    </LinearLayout>
+</FrameLayout>

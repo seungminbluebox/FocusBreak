@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Flow.Row.Setting">
+    <LinearLayout style="@style/Flow" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_marginEnd="8dp">
+        <TextView android:id="@+id/row_title" style="@style/FocusText"
+            android:textSize="15sp" android:fontFamily="sans-serif-medium" />
+        <TextView android:id="@+id/row_detail" style="@style/FocusText.Caption"
+            android:textSize="12sp" android:layout_marginTop="3dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/row_value" style="@style/FocusText.Caption"
+        android:layout_width="wrap_content" android:textSize="13sp"
+        android:textColor="@color/accent" android:fontFamily="sans-serif-medium" />
+</LinearLayout>

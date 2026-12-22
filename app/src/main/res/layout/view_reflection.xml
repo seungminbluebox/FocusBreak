@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/reflect_page"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp" android:paddingTop="14dp" android:paddingBottom="104dp"
+        android:focusableInTouchMode="true">
+        <LinearLayout style="@style/Flow" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView style="@style/FocusText.Heading" android:layout_width="0dp" android:layout_weight="1"
+                android:text="@string/nav_reflect" android:textSize="26sp" />
+            <ImageButton android:id="@+id/reflect_open_settings" style="@style/SettingsGear"
+                android:contentDescription="@string/settings_short" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:layout_marginTop="8dp"
+            android:orientation="horizontal" android:gravity="center">
+            <ImageButton android:id="@+id/week_previous"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_previous" android:contentDescription="@string/previous_week"
+                app:tint="@color/button_text" />
+            <TextView android:id="@+id/reflect_date" style="@style/FocusText"
+                android:gravity="center" android:layout_width="0dp" android:layout_weight="1"
+                android:textSize="16sp" android:fontFamily="sans-serif-medium" />
+            <ImageButton android:id="@+id/week_next"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_next" android:contentDescription="@string/next_week"
+                app:tint="@color/button_text" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/reflect_status"
+            style="@style/FocusText.Caption"
+            android:layout_marginTop="12dp"
+            android:text="@string/stats_loading" />
+        <Button
+            android:id="@+id/reflect_retry"
+            style="@style/FocusButton"
+            android:text="@string/retry_statistics"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/week_card"
+            style="@style/Flow.Section"
+            android:visibility="gone">
+            <TextView android:id="@+id/week_summary" style="@style/FocusText.Heading"
+                android:textSize="21sp" />
+            <TextView
+                android:id="@+id/week_trend"
+                style="@style/FocusText.Caption"
+                android:layout_marginTop="4dp" />
+            <com.focusbreak.poc.WeekScrollView
+                android:id="@+id/week_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="-12dp"
+                android:fillViewport="true">
+                <com.focusbreak.poc.WeeklyBarChartView
+                    android:id="@+id/week_chart"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </com.focusbreak.poc.WeekScrollView>
+            <View style="@style/Hairline" android:layout_marginTop="14dp" />
+            <LinearLayout android:id="@+id/day_detail" style="@style/Flow" android:layout_marginTop="12dp">
+                <TextView android:id="@+id/week_day" style="@style/FocusText.Value"
+                    android:gravity="center" />
+                <TextView android:id="@+id/day_breakdown" style="@style/FocusText.Caption"
+                    android:textSize="13sp" android:gravity="center" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/day_top" style="@style/FocusText.Caption"
+                    android:textSize="13sp" android:gravity="center" android:layout_marginTop="2dp"
+                    android:maxLines="2" android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rest_card" style="@style/Flow"
+            android:layout_marginTop="18dp" android:paddingVertical="12dp" android:paddingHorizontal="16dp"
+            android:background="@drawable/session_background" android:visibility="gone">
+            <TextView style="@style/FocusText.Caption" android:textSize="13sp"
+                android:text="@string/rest_heading" />
+            <TextView android:id="@+id/rest_counts" style="@style/FocusText.Value"
+                android:gravity="start" android:layout_marginTop="4dp" android:textColor="@color/accent" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/memo_card"
+            style="@style/Flow.Section"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/reflect_prompt"
+                style="@style/FocusText.Heading" />
+            <TextView android:id="@+id/reflect_caption" style="@style/FocusText.Caption"
+                android:layout_marginTop="4dp" android:breakStrategy="balanced" android:visibility="gone" />
+            <GridLayout
+                android:id="@+id/reflect_tags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:columnCount="2"
+                android:rowCount="2">
+                <com.google.android.material.button.MaterialButton
+                    style="@style/ReflectionTag" android:text="@string/tag_habit"
+                    android:layout_marginEnd="4dp" />
+                <com.google.android.material.button.MaterialButton
+                    style="@style/ReflectionTag" android:text="@string/tag_pause"
+                    android:layout_marginStart="4dp" />
+                <com.google.android.material.button.MaterialButton
+                    style="@style/ReflectionTag" android:text="@string/tag_search"
+                    android:layout_marginEnd="4dp" android:layout_marginTop="8dp" />
+                <com.google.android.material.button.MaterialButton
+                    style="@style/ReflectionTag" android:text="@string/tag_balance"
+                    android:layout_marginStart="4dp" android:layout_marginTop="8dp" />
+            </GridLayout>
+            <TextView
+                android:id="@+id/reflect_feedback"
+                style="@style/FocusText.Caption"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="6dp"
+                android:visibility="invisible" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,26 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout style="@style/Flow" android:paddingHorizontal="22dp" android:paddingBottom="12dp">
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/goal_enabled"
+            style="@style/FocusText"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/goal_enabled" />
+        <TextView
+            style="@style/FocusText.Caption"
+            android:text="@string/goal_help" />
+        <TextView
+            style="@style/FocusText"
+            android:layout_marginTop="12dp"
+            android:labelFor="@+id/goal_minutes"
+            android:text="@string/goal_minutes" />
+        <EditText
+            android:id="@id/goal_minutes"
+            style="@style/FocusInput"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="4" />
+    </LinearLayout>
+</ScrollView>

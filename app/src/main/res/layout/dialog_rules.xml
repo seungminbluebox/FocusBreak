@@ -1,0 +1,58 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout style="@style/Flow" android:paddingHorizontal="22dp" android:paddingBottom="12dp">
+        <TextView
+            style="@style/FocusText"
+            android:layout_marginTop="20dp"
+            android:labelFor="@+id/domain"
+            android:text="@string/domain_label" />
+        <EditText
+            android:id="@id/domain"
+            style="@style/FocusInput"
+            android:importantForAutofill="no"
+            android:inputType="textUri"
+            android:maxLength="254" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:tag="adaptive_actions">
+            <Button
+                android:id="@+id/productive"
+                style="@style/FocusButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/save_productive" />
+            <Button
+                android:id="@+id/wasteful"
+                style="@style/FocusButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/save_wasteful" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/remove_rule"
+            style="@style/FocusButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/danger"
+            android:text="@string/remove_rule" />
+        <TextView
+            android:id="@+id/domain_feedback"
+            style="@style/FocusText.Caption"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite" />
+        <TextView
+            style="@style/FocusText.Caption"
+            android:layout_marginTop="24dp"
+            android:text="@string/registered_domains" />
+        <LinearLayout
+            android:id="@+id/rule_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>
