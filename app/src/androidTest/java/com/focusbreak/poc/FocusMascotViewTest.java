@@ -72,6 +72,11 @@ public class FocusMascotViewTest {
                     assertEquals(Motion.enabled(), mascot.isAnimating());
                 }
                 assertTrue(mascot.isAttachedToWindow());
+                mascot.setVisibility(View.INVISIBLE);
+                assertFalse(mascot.isAnimating());
+                mascot.setVisibility(View.VISIBLE);
+                mascot.playBlink();
+                assertEquals(Motion.enabled(), mascot.isAnimating());
                 ViewGroup row = (ViewGroup) mascot.getParent();
                 row.removeView(mascot);
                 assertFalse(mascot.isAnimating());
@@ -87,20 +92,36 @@ public class FocusMascotViewTest {
                 TextView total = activity.findViewById(R.id.stats_total);
                 LinearLayout row = (LinearLayout) total.getParent();
                 FocusMascotView mascot = row.findViewById(R.id.focus_mascot);
+                View slot = row.findViewById(R.id.total_right_slot);
+                View today = row.findViewById(R.id.stats_today);
                 float density = activity.getResources().getDisplayMetrics().density;
                 total.setText(activity.getString(R.string.hours_minutes, 23, 59));
-                row.measure(View.MeasureSpec.makeMeasureSpec(Math.round(276 * density), View.MeasureSpec.EXACTLY),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                int width = View.MeasureSpec.makeMeasureSpec(Math.round(276 * density), View.MeasureSpec.EXACTLY);
+                int height = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+                row.measure(width, height);
                 row.layout(0, 0, row.getMeasuredWidth(), row.getMeasuredHeight());
                 assertTrue(total.getWidth() > 0);
-                assertTrue(total.getRight() <= mascot.getLeft() || mascot.getRight() <= total.getLeft());
+                assertTrue(total.getRight() <= slot.getLeft() || slot.getRight() <= total.getLeft());
                 assertEquals(total.length(), total.getLayout().getLineEnd(total.getLineCount() - 1));
+                int totalWidth = total.getWidth();
+                int rowHeight = row.getHeight();
+                mascot.setVisibility(View.GONE);
+                today.setVisibility(View.VISIBLE);
+                row.measure(width, height);
+                row.layout(0, 0, row.getMeasuredWidth(), row.getMeasuredHeight());
+                assertEquals(totalWidth, total.getWidth());
+                assertEquals(rowHeight, row.getHeight());
+                assertTrue(today.getHeight() >= Math.round(48 * density));
 
                 View overlay = activity.getLayoutInflater().inflate(R.layout.break_overlay, null);
                 ViewGroup card = overlay.findViewById(R.id.break_card);
                 FocusMascotView badge = overlay.findViewById(R.id.break_mascot);
                 assertEquals(badge, card.getChildAt(0));
                 assertAccessible(badge, 56);
+                badge.performClick();
+                assertFalse(badge.isAnimating());
+                activity.addContentView(overlay, new ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 badge.performClick();
                 assertEquals(Motion.enabled(), badge.isAnimating());
                 badge.stopAnimation();

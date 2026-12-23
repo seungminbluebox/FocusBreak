@@ -58,8 +58,11 @@ public class StatisticsScreenTest {
             chooseDate(screen, LocalDate.of(1900, 1, 2));
             awaitDay(screen, LocalDate.of(1900, 1, 2));
             screen.onActivity(activity -> {
+                assertTrue(activity.findViewById(R.id.stats_today).isShown());
+                assertEquals(View.GONE, activity.findViewById(R.id.focus_mascot).getVisibility());
                 activity.findViewById(R.id.stats_next).performClick();
                 activity.findViewById(R.id.stats_previous).performClick();
+                assertTrue(activity.findViewById(R.id.stats_today).isShown());
                 activity.findViewById(R.id.stats_today).performClick();
                 activity.findViewById(R.id.stats_previous).performClick();
                 activity.findViewById(R.id.stats_next).performClick();
@@ -67,6 +70,8 @@ public class StatisticsScreenTest {
             awaitDay(screen, today);
             screen.onActivity(activity -> {
                 assertEquals(original, values(activity));
+                assertTrue(activity.findViewById(R.id.focus_mascot).isShown());
+                assertEquals(View.GONE, activity.findViewById(R.id.stats_today).getVisibility());
                 assertFalse(activity.findViewById(R.id.stats_next).isEnabled());
             });
         }

@@ -50,25 +50,52 @@
                         app:tint="@color/button_text" />
                 </LinearLayout>
             </FrameLayout>
-            <Button
-                android:id="@+id/stats_today"
-                style="@style/FocusButton"
-                android:layout_gravity="end"
-                android:layout_marginTop="4dp"
-                android:text="@string/return_today"
-                android:visibility="gone" />
-            <TextView
-                android:id="@+id/stats_status"
-                style="@style/FocusText.Caption"
-                android:layout_marginTop="12dp"
-                android:accessibilityLiveRegion="polite"
-                android:text="@string/stats_loading" />
-            <Button
-                android:id="@+id/stats_retry"
-                style="@style/FocusButton"
+            <LinearLayout
+                android:id="@+id/section_total"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/retry_statistics"
-                android:visibility="gone" />
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/stats_total"
+                        style="@style/FocusText.Value"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:textSize="40sp"
+                        android:gravity="start|center_vertical" />
+                    <FrameLayout
+                        android:id="@+id/total_right_slot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:minHeight="48dp"
+                        android:measureAllChildren="true">
+                        <com.focusbreak.poc.FocusMascotView
+                            android:id="@+id/focus_mascot"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_gravity="end|center_vertical" />
+                        <Button
+                            android:id="@+id/stats_today"
+                            style="@style/FocusButton"
+                            android:layout_height="48dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="0dp"
+                            android:paddingBottom="0dp"
+                            android:text="@string/return_today"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/stats_summary" style="@style/FocusText.Caption"
+                    android:layout_marginTop="4dp" android:visibility="gone" />
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/stats_content"
@@ -76,34 +103,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
-                <LinearLayout
-                    android:id="@+id/section_total"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-                        <TextView
-                            android:id="@+id/stats_total"
-                            style="@style/FocusText.Value"
-                            android:layout_width="0dp"
-                            android:layout_weight="1"
-                            android:textSize="40sp"
-                            android:gravity="start"
-                            android:text="@string/stats_loading" />
-                        <com.focusbreak.poc.FocusMascotView
-                            android:id="@+id/focus_mascot"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp" />
-                    </LinearLayout>
-                    <TextView android:id="@+id/stats_summary" style="@style/FocusText.Caption"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
-
                 <include layout="@layout/view_usage_chart" />
 
                 <LinearLayout android:id="@+id/detail_panel" style="@style/Flow"
@@ -119,6 +118,19 @@
                     android:layout_marginTop="8dp" android:visibility="gone"
                     android:accessibilityLiveRegion="polite" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/stats_status"
+                style="@style/FocusText.Caption"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/stats_loading" />
+            <Button
+                android:id="@+id/stats_retry"
+                style="@style/FocusButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/retry_statistics"
+                android:visibility="gone" />
 
             <LinearLayout android:id="@+id/usage_access_banner" style="@style/Flow.Row"
                 android:layout_marginTop="16dp" android:visibility="gone">

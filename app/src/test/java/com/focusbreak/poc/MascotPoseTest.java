@@ -24,6 +24,31 @@ public class MascotPoseTest {
     }
 
     @Test
+    public void idleGlanceBlinksOnceWithoutMovingBadgeOrDot() {
+        for (boolean right : new boolean[] {true, false}) {
+            assertEquals(REST, MascotPose.idleGlance(right, 0));
+            int blinks = 0;
+            boolean closed = false;
+            for (int ms = 0; ms <= MascotPose.IDLE_GLANCE_MS; ms++) {
+                MascotPose pose = MascotPose.idleGlance(right, ms);
+                float distance = right ? pose.x() : -pose.x();
+                assertTrue(distance >= 0 && distance <= 2.8f);
+                assertEquals(0, pose.y(), 0);
+                assertEquals(1, pose.scale(), 0);
+                assertEquals(0, pose.dotY(), 0);
+                assertEquals(pose.leftEye(), pose.rightEye(), 0);
+                if (pose.leftEye() < .2f && !closed) {
+                    assertEquals(2.8f, distance, .001f);
+                    blinks++;
+                }
+                closed = pose.leftEye() < .2f;
+            }
+            assertEquals(1, blinks);
+            assertEquals(REST, MascotPose.idleGlance(right, MascotPose.IDLE_GLANCE_MS));
+        }
+    }
+
+    @Test
     public void rightGlanceBlinksOnceAndBouncesDot() {
         MascotPose glance = REST.interact(RIGHT, 350);
         assertTrue(glance.x() > 0);

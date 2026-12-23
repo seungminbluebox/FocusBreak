@@ -4,6 +4,7 @@ package com.focusbreak.poc;
 record MascotPose(float x, float y, float leftEye, float rightEye, float scale, float dotY) {
     static final MascotPose REST = new MascotPose(0, 0, 1, 1, 1, 0);
     static final int BLINK_MS = 220;
+    static final int IDLE_GLANCE_MS = 1100;
     static final int TAP_MS = 820;
 
     enum Reaction {
@@ -21,6 +22,13 @@ record MascotPose(float x, float y, float leftEye, float rightEye, float scale, 
     static MascotPose blink(float ms) {
         float eye = 1 - .86f * pulse(ms, 0, 90, BLINK_MS);
         return new MascotPose(0, 0, eye, eye, 1, 0);
+    }
+
+    static MascotPose idleGlance(boolean right, float ms) {
+        if (ms <= 0 || ms >= IDLE_GLANCE_MS) return REST;
+        float gaze = ease(ms / 320) * (1 - ease((ms - 720) / (IDLE_GLANCE_MS - 720)));
+        float eye = 1 - .86f * pulse(ms, 440, 530, 440 + BLINK_MS);
+        return new MascotPose((right ? 2.8f : -2.8f) * gaze, 0, eye, eye, 1, 0);
     }
 
     MascotPose interact(Reaction reaction, float ms) {

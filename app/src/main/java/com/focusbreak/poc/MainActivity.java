@@ -11,7 +11,10 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.StaticLayout;
 import android.text.style.RelativeSizeSpan;
+import android.transition.Fade;
+import android.transition.TransitionManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -44,6 +47,9 @@ public final class MainActivity extends AppCompatActivity {
     private View statisticsPage;
     private View reflectPage;
     private View sectionTotal;
+    private ViewGroup totalRightSlot;
+    private FocusMascotView mascot;
+    private View todayButton;
     private View sectionCategory;
     private View usageAccessBanner;
     private View detailPanel;
@@ -102,6 +108,8 @@ public final class MainActivity extends AppCompatActivity {
         statisticsPage = findViewById(R.id.statistics_page);
         reflectPage = findViewById(R.id.reflect_page);
         sectionTotal = findViewById(R.id.section_total);
+        totalRightSlot = findViewById(R.id.total_right_slot);
+        mascot = findViewById(R.id.focus_mascot);
         sectionCategory = findViewById(R.id.section_category);
         usageAccessBanner = findViewById(R.id.usage_access_banner);
         detailPanel = findViewById(R.id.detail_panel);
@@ -133,6 +141,11 @@ public final class MainActivity extends AppCompatActivity {
 
         statsDate = findViewById(R.id.stats_date);
         statsTotal = findViewById(R.id.stats_total);
+        // Reserve the wrapped height even while the displayed duration counts up from zero.
+        long fullDay = 24 * 60 * 60 * 1000L;
+        reserveTextHeight(statsTotal, styledDuration(fullDay));
+        String summary = getString(R.string.total_summary, duration(fullDay), duration(fullDay));
+        reserveTextHeight(statsSummary, getString(R.string.total_other, summary, 99));
         statsStatus = findViewById(R.id.stats_status);
         statsProductive = findViewById(R.id.stats_productive);
         statsWasteful = findViewById(R.id.stats_wasteful);
@@ -167,7 +180,7 @@ public final class MainActivity extends AppCompatActivity {
         statsDate.setOnClickListener(view -> openDatePicker());
         previousDay.setOnClickListener(view -> moveDay(-1));
         nextDay.setOnClickListener(view -> moveDay(1));
-        View todayButton = findViewById(R.id.stats_today);
+        todayButton = findViewById(R.id.stats_today);
         todayButton.setOnClickListener(view -> selectDay(LocalDate.now()));
         View retryButton = findViewById(R.id.stats_retry);
         retryButton.setOnClickListener(view -> {
@@ -531,7 +544,7 @@ public final class MainActivity extends AppCompatActivity {
                 requestedDay.getMonthValue(), requestedDay.getDayOfMonth()));
         statsDate.setContentDescription(getString(R.string.date_accessibility,
                 requestedDay.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))));
-        findViewById(R.id.stats_today).setVisibility(requestedDay.equals(today) ? View.GONE : View.VISIBLE);
+        updateTotalSlot(requestedDay.equals(today));
         previousDay.setEnabled(requestedDay.isAfter(StatisticsDate.MIN_DAY));
         nextDay.setEnabled(requestedDay.isBefore(today));
         if (!requestedDay.equals(displayedDay)) {
@@ -555,8 +568,36 @@ public final class MainActivity extends AppCompatActivity {
         });
     }
 
+    private static void reserveTextHeight(TextView view, CharSequence sample) {
+        view.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+            int width = r - l;
+            if (width <= 0 || width == oldR - oldL) return;
+            StaticLayout layout = StaticLayout.Builder.obtain(sample, 0, sample.length(), view.getPaint(), width)
+                    .setLineSpacing(view.getLineSpacingExtra(), view.getLineSpacingMultiplier())
+                    .setIncludePad(view.getIncludeFontPadding())
+                    .build();
+            view.setMinHeight(layout.getHeight());
+        });
+    }
+
+    private void updateTotalSlot(boolean today) {
+        if ((mascot.getVisibility() == View.VISIBLE) == today) return;
+        TransitionManager.endTransitions(totalRightSlot);
+        if (displayedDay != null && Motion.enabled()) {
+            TransitionManager.beginDelayedTransition(totalRightSlot, new Fade().setDuration(160));
+        }
+        mascot.setVisibility(today ? View.VISIBLE : View.GONE);
+        todayButton.setVisibility(today ? View.GONE : View.VISIBLE);
+    }
+
+    private void setStatisticsVisible(boolean visible) {
+        statsTotal.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+        statsSummary.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+        statsContent.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
     void showLoadingStatistics() {
-        statsContent.setVisibility(View.GONE);
+        setStatisticsVisible(false);
         statsStatus.setText(R.string.stats_loading);
         statsStatus.setVisibility(View.VISIBLE);
         findViewById(R.id.stats_retry).setVisibility(View.GONE);
@@ -565,7 +606,7 @@ public final class MainActivity extends AppCompatActivity {
     void showStatisticsResult(UsageStore.Result result) {
         DailyUsage usage = result.usage();
         boolean wasHidden = statsContent.getVisibility() != View.VISIBLE;
-        statsContent.setVisibility(usage == null ? View.GONE : View.VISIBLE);
+        setStatisticsVisible(usage != null);
         HybridDailyUsage hybrid = usage == null ? null
                 : new HybridDailyUsage(usage, result.osApps(), settings::appRuleFor);
         if (hybrid != null) {
@@ -573,10 +614,10 @@ public final class MainActivity extends AppCompatActivity {
             if (!entranceAnimated) {
                 entranceAnimated = true;
                 Motion.animateEntrance(sectionTotal, sectionCategory, detailPanel);
-                FocusMascotView mascot = findViewById(R.id.focus_mascot);
-                mascot.scheduleBlink();
-            } else if (wasHidden) {
-                Motion.revealView(statsContent);
+                if (mascot.isShown()) mascot.scheduleBlink();
+            } else if (wasHidden && Motion.enabled()) {
+                statsContent.setAlpha(0f);
+                statsContent.animate().alpha(1f).setDuration(160).start();
             }
         }
         boolean failed = result.failed() || hybrid == null;
